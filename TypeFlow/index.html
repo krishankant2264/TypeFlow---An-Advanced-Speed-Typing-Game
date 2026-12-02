@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TypeFlow - an advanced speed typing practice platform.">
+  <title>TypeFlow | Speed Typing Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TypeFlow home">
+        <span class="brand-mark">T</span><span>type<span class="brand-accent">flow</span><small>YOUR TYPING LAB</small></span>
+      </a>
+      <nav class="top-actions" aria-label="Main navigation">
+        <a class="nav-link active" href="#practice">Practice</a>
+        <a class="nav-link" href="#analytics">Analytics</a>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle color theme" title="Toggle theme">☼</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">PERSONAL PERFORMANCE STUDIO</p>
+          <h1>Master your <span>flow.</span></h1>
+          <p class="subheading">Build speed. Improve accuracy. Find your rhythm.</p>
+        </div>
+        <div class="streak-pill"><span class="pulse-dot"></span> YOUR NEXT PERSONAL BEST STARTS HERE</div>
+      </section>
+
+      <section class="stats-grid" aria-label="Your typing statistics">
+        <article class="stat-card"><div class="stat-top"><span>BEST SPEED</span><span class="stat-icon">↗</span></div><div class="stat-value"><span id="bestWpm">0</span><small>WPM</small></div><p>Personal record</p></article>
+        <article class="stat-card"><div class="stat-top"><span>AVERAGE SPEED</span><span class="stat-icon">⌁</span></div><div class="stat-value"><span id="avgWpm">0</span><small>WPM</small></div><p>Across completed tests</p></article>
+        <article class="stat-card"><div class="stat-top"><span>AVG. ACCURACY</span><span class="stat-icon">◎</span></div><div class="stat-value"><span id="avgAccuracy">0</span><small>%</small></div><p>Precision matters</p></article>
+        <article class="stat-card"><div class="stat-top"><span>TESTS COMPLETED</span><span class="stat-icon">▤</span></div><div class="stat-value"><span id="testCount">0</span><small>tests</small></div><p>Every session counts</p></article>
+      </section>
+
+      <section class="workspace" id="practice">
+        <div class="practice-panel panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">THE PRACTICE ARENA</p><h2>Typing test</h2></div>
+            <span class="live-label"><span class="pulse-dot"></span> LIVE SESSION</span>
+          </div>
+
+          <div class="control-row">
+            <div class="mode-control">
+              <span class="control-label">DURATION</span>
+              <div class="segmented" id="durationOptions" role="group" aria-label="Test duration">
+                <button data-time="15">15s</button><button data-time="30">30s</button><button class="selected" data-time="60">60s</button><button data-time="120">120s</button>
+              </div>
+            </div>
+            <div class="mode-control">
+              <label class="control-label" for="difficulty">DIFFICULTY</label>
+              <select id="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
+            </div>
+          </div>
+
+          <div class="live-metrics">
+            <div><span class="metric-label">TIME LEFT</span><strong id="timer">60</strong><small>SECONDS</small></div>
+            <div><span class="metric-label">WPM</span><strong id="liveWpm">0</strong><small>WORDS / MIN</small></div>
+            <div><span class="metric-label">ACCURACY</span><strong id="liveAccuracy">100<span class="metric-unit">%</span></strong><small>PRECISION</small></div>
+            <div><span class="metric-label">ERRORS</span><strong id="liveErrors">0</strong><small>MISTAKES</small></div>
+          </div>
+
+          <div class="typing-box" id="typingBox">
+            <div class="text-prompt" id="textPrompt" aria-label="Text to type"></div>
+            <textarea id="typingInput" placeholder="Click here and start typing..." spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Type the displayed passage"></textarea>
+            <div class="typing-hint"><span>↵</span> Start typing to begin the timer <span class="hint-right">TAB + ENTER to restart</span></div>
+          </div>
+
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="practice-footer">
+            <span id="statusText">Ready when you are. Take a breath and begin.</span>
+            <div class="footer-actions"><button class="secondary-btn" id="newTextBtn">↻ New text</button><button class="primary-btn" id="restartBtn">Restart test <span>→</span></button></div>
+          </div>
+          <div class="result-banner hidden" id="resultBanner">
+            <div><span class="eyebrow">SESSION COMPLETE</span><h3 id="resultTitle">Great work!</h3><p id="resultSummary"></p></div>
+            <button class="primary-btn" id="tryAgainBtn">Try again →</button>
+          </div>
+        </div>
+
+        <aside class="side-column">
+          <div class="panel focus-card">
+            <p class="eyebrow">YOUR FOCUS</p><h3>Consistency beats intensity.</h3>
+            <p>Short, regular practice sessions help build accuracy and muscle memory. Aim for clean keystrokes before chasing speed.</p>
+            <div class="focus-rule"></div>
+            <div class="focus-tip"><span>✦</span><div><strong>Pro tip</strong><small>Keep your eyes on the text, not the keyboard.</small></div></div>
+          </div>
+          <div class="panel session-card">
+            <p class="eyebrow">SESSION BREAKDOWN</p>
+            <div class="breakdown-row"><span>Characters typed</span><strong id="charCount">0</strong></div>
+            <div class="breakdown-row"><span>Correct characters</span><strong id="correctCount">0</strong></div>
+            <div class="breakdown-row"><span>Incorrect characters</span><strong id="incorrectCount">0</strong></div>
+            <div class="breakdown-row"><span>Completion</span><strong id="completion">0%</strong></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="analytics-section" id="analytics">
+        <div class="section-title"><div><p class="eyebrow">YOUR PROGRESS</p><h2>Performance overview</h2></div><span class="muted" id="historyLabel">Your recent sessions</span></div>
+        <div class="analytics-grid">
+          <div class="panel chart-panel"><div class="chart-heading"><div><h3>Speed history</h3><p>Words per minute · recent tests</p></div><span class="chart-legend"><i></i> WPM</span></div><div class="chart" id="speedChart"><div class="empty-chart">Complete a test to see your progress.</div></div></div>
+          <div class="panel history-panel"><div class="chart-heading"><div><h3>Recent tests</h3><p>Your latest practice sessions</p></div><button class="text-btn" id="clearHistoryBtn">Clear history</button></div><div id="historyList" class="history-list"><div class="empty-history">No tests yet. Your first result will appear here.</div></div></div>
+        </div>
+      </section>
+    </main>
+    <footer><span class="footer-brand">TYPEFLOW</span><span>Practice with purpose. Progress with every keystroke.</span><span>BUILT WITH HTML · CSS · JAVASCRIPT</span></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
